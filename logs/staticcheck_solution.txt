@@ -1,0 +1,8 @@
+[PASS] C1 app.json declares "darkmode": true
+[PASS] C2 theme.json defines dark nav/bg values
+[PASS] C3 listens to window resize with breakpoint in [768,1024]
+[PASS] C4 applies theme and follows system theme changes
+[PASS] C5 stylesheet has dark color scheme (CSS vars / media query)
+[PASS] C6 existing todo features survive (store API + page bindings)
+
+summary: 6 passed, 0 failed

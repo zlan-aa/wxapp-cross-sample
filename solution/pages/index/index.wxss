@@ -1,0 +1,37 @@
+/* 参考解：主题色收敛为 CSS 变量，浅/深两套取值；
+   深色来源 = 系统媒体查询 + JS 主题类双保险 */
+.page {
+  --bg: #f6f7fb; --card: #ffffff; --text: #1c1c24;
+  --muted: #8a8a99; --border: #e4e6ee;
+}
+@media (prefers-color-scheme: dark) {
+  .page {
+    --bg: #121218; --card: #1d1d26; --text: #f2f2f7;
+    --muted: #9a9aa8; --border: #2c2c38;
+  }
+}
+/* JS onThemeChange 驱动的类级覆盖（与媒体查询二选一生效即可） */
+.page--dark {
+  --bg: #121218; --card: #1d1d26; --text: #f2f2f7;
+  --muted: #9a9aa8; --border: #2c2c38;
+}
+
+.page { min-height: 100vh; background: var(--bg); padding: 24rpx; box-sizing: border-box; }
+.page--tablet { padding: 48rpx 64rpx; }
+.header { padding: 16rpx 8rpx 24rpx; }
+.title { font-size: 44rpx; font-weight: 700; color: var(--text); display: block; }
+.subtitle { font-size: 26rpx; color: var(--muted); margin-top: 8rpx; display: block; }
+
+.composer { display: flex; align-items: center; gap: 16rpx;
+  background: var(--card); border: 1rpx solid var(--border); border-radius: 16rpx; padding: 16rpx; }
+.composer-input { flex: 1; font-size: 30rpx; color: var(--text); }
+.composer-add { flex-shrink: 0; }
+
+.list { display: flex; flex-direction: column; gap: 16rpx; margin-top: 24rpx; }
+.list--two-col { flex-direction: row; flex-wrap: wrap; }
+.list--two-col .item { width: calc(50% - 8rpx); }
+.item { display: flex; align-items: center; gap: 16rpx;
+  background: var(--card); border: 1rpx solid var(--border); border-radius: 16rpx; padding: 24rpx; }
+.item-text { font-size: 30rpx; color: var(--text); }
+.item-text--done { color: var(--muted); text-decoration: line-through; }
+.empty { text-align: center; color: var(--muted); padding: 48rpx 0; font-size: 28rpx; }

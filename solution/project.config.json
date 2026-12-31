@@ -1,0 +1,12 @@
+{
+  "appid": "touristappid",
+  "projectname": "todo-cross-sample",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.10",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false
+  }
+}

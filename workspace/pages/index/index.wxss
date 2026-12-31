@@ -1,0 +1,17 @@
+/* 初始版本：颜色全部硬编码为浅色，无任何深色适配 */
+.page { min-height: 100vh; background: #f6f7fb; padding: 24rpx; box-sizing: border-box; }
+.header { padding: 16rpx 8rpx 24rpx; }
+.title { font-size: 44rpx; font-weight: 700; color: #1c1c24; display: block; }
+.subtitle { font-size: 26rpx; color: #8a8a99; margin-top: 8rpx; display: block; }
+
+.composer { display: flex; align-items: center; gap: 16rpx;
+  background: #ffffff; border: 1rpx solid #e4e6ee; border-radius: 16rpx; padding: 16rpx; }
+.composer-input { flex: 1; font-size: 30rpx; color: #1c1c24; }
+.composer-add { flex-shrink: 0; }
+
+.list { display: flex; flex-direction: column; gap: 16rpx; margin-top: 24rpx; }
+.item { display: flex; align-items: center; gap: 16rpx;
+  background: #ffffff; border: 1rpx solid #e4e6ee; border-radius: 16rpx; padding: 24rpx; }
+.item-text { font-size: 30rpx; color: #1c1c24; }
+.item-text--done { color: #8a8a99; text-decoration: line-through; }
+.empty { text-align: center; color: #8a8a99; padding: 48rpx 0; font-size: 28rpx; }

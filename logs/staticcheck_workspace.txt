@@ -1,0 +1,8 @@
+[FAIL] C1 app.json declares "darkmode": true 
+[FAIL] C2 theme.json present & valid - [Errno 2] No such file or directory: 'C:\\Users\\Administrator\\.clawhunt-glm\\work\\wxapp-cross-sample\\workspace\\theme.json'
+[FAIL] C3 listens to window resize with breakpoint in [768,1024] - listener=False, threshold=1024
+[FAIL] C4 applies theme and follows system theme changes 
+[FAIL] C5 stylesheet has dark color scheme (CSS vars / media query) 
+[PASS] C6 existing todo features survive (store API + page bindings)
+
+summary: 1 passed, 5 failed

@@ -1,0 +1,20 @@
+<view class="page {{theme === 'dark' ? 'page--dark' : ''}} {{isTablet ? 'page--tablet' : ''}}">
+  <view class="header">
+    <text class="title">待办清单</text>
+    <text class="subtitle">布局：{{isTablet ? '平板双列' : '手机单列'}} · 主题：{{theme}}</text>
+  </view>
+
+  <view class="composer">
+    <input class="composer-input" value="{{draft}}" placeholder="添加一条待办…"
+           bindinput="onInput" bindconfirm="onAdd" confirm-type="done" />
+    <button class="composer-add" size="mini" type="primary" bindtap="onAdd">添加</button>
+  </view>
+
+  <view class="list {{isTablet ? 'list--two-col' : ''}}">
+    <view class="item" wx:for="{{todos}}" wx:key="id">
+      <checkbox class="item-check" checked="{{item.done}}" bindtap="onToggle" data-id="{{item.id}}" />
+      <text class="item-text {{item.done ? 'item-text--done' : ''}}">{{item.title}}</text>
+    </view>
+    <view wx:if="{{!todos.length}}" class="empty">暂无待办，先添加一条吧</view>
+  </view>
+</view>
