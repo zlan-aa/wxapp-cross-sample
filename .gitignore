@@ -3,3 +3,4 @@ _generate.py
 verifier/node_modules/
 verifier/package-lock.json
 *.log
+_verify_workspace/

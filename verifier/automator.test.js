@@ -1,8 +1,20 @@
 /**
  * Automator end-to-end test for the todo cross-adaptation sample.
- * Requires: npm i miniprogram-automator, WeChat DevTools installed.
+ * Requires: npm i miniprogram-automator, WeChat DevTools installed,
+ * and a REAL mini-program AppID in project.config.json (touristappid is
+ * rejected by the CLI).
  *
- * Usage: node automator.test.js <projectDir> <screenshotPath>
+ * Usage:
+ *   1) "<DevTools>/cli.bat" auto --project <projectDir> --auto-port 9420
+ *   2) AUTO_WS=ws://127.0.0.1:9420 node automator.test.js <projectDir> <shot>
+ * Or launch directly: node automator.test.js <projectDir> <shot>
+ *
+ * Adaptation checks (isTablet / dark theme) expect the simulator to be
+ * switched to an iPad device + dark mode BEFORE this run — do it via the
+ * IDE skill CLI (simulator_set_device / simulator_set_darkmode), because
+ * `cli auto` re-runs reset the device and switching devices kills the
+ * automation socket (run behavioural checks first, switch env, then read
+ * page data via automation_evaluate — see logs/e2e_results.md).
  * Exit code 0 = all behavioural checks pass.
  */
 const automator = require('miniprogram-automator');
@@ -27,7 +39,10 @@ function ok(name, cond, detail) {
 (async () => {
   console.log('== automator run ==');
   console.log('project:', projectDir);
-  const mp = await automator.launch({ cliPath: CLI, projectPath: projectDir });
+  const ws = process.env.AUTO_WS;
+  const mp = ws
+    ? await automator.connect({ wsEndpoint: ws })
+    : await automator.launch({ cliPath: CLI, projectPath: projectDir });
   try {
     const page = await mp.reLaunch('/pages/index/index');
     await page.waitFor(600);
@@ -56,9 +71,17 @@ function ok(name, cond, detail) {
     ok('toggle done flips state', data.todos[0].done === !before,
        'done ' + before + ' -> ' + data.todos[0].done);
 
-    // 4) 主题 / 断点状态记录（行为观察项）
+    // 4) 适配验收：运行环境应为 iPad 竖屏(约810px) + 深色模式（由 wechatide
+    //    simulator_set_device / simulator_set_darkmode 预先切换）。
+    //    预期：isTablet=true（断点 >=768）、theme='dark'（跟随系统深色）。
     data = await page.data();
     console.log('[INFO] isTablet=' + data.isTablet + ' theme=' + data.theme);
+    const sys = await mp.systemInfo();
+    console.log('[INFO] simulator windowWidth=' + sys.windowWidth +
+                ' theme=' + (sys.theme || '(undefined)'));
+    ok('tablet breakpoint reached at ~810px', data.isTablet === true,
+       'isTablet=' + data.isTablet);
+    ok('dark theme followed', data.theme === 'dark', 'theme=' + data.theme);
 
     // 5) 页面结构渲染断言
     const items = await page.$$('.item');

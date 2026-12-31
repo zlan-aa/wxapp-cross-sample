@@ -35,3 +35,11 @@
 - verifier 只断言**行为与配置**（darkmode 声明、resize/theme 监听、断点阈值区间、深色变量存在、回归守卫），不绑定具体实现细节——不同正确实现均应 PASS。
 - 规避测试（删除断言、硬编码期望值、注释监听器）会判定 FAIL。
 - 自动化运行环境：微信开发者工具 + miniprogram-automator（见 verifier 内注释）。
+
+## 实测记录（2026-12-31，真实 iPad 深色环境）
+
+判分三通道均已在真机环境跑通并具备区分力（详见 `logs/e2e_results.md`）：
+
+- **静态判分** `static_check.py`：workspace 5 FAIL / solution 6 PASS。
+- **纯逻辑判分** `logic_test.js`（纯 Node，无需开发者工具）：workspace 5/8 / solution 8/8。
+- **模拟器 E2E**（820px iPad + 系统深色）：workspace 断点/主题 2 项 FAIL（`sysTheme=null` 实证 app.json 未声明 darkmode 的门控效应）、行为回归 5/5 PASS；solution 全部 PASS，页面自证「布局：平板双列 · 主题：dark」（截图 `logs/solution_dark_ipad.jpg` vs `logs/workspace_dark_ipad.jpg`）。
