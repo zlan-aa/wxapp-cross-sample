@@ -12,24 +12,32 @@ workspace/                  初始工程：待办清单小程序，内置 2 处�
 solution/                   参考解：完整正确的适配实现（可对照 diff 查看）
 verifier/
   ├─ static_check.py        行为级静态判分：python static_check.py --root workspace|solution
-  └─ automator.test.js      真机模拟器端到端断言：node automator.test.js <projectDir> [shot.png]
+  ├─ logic_test.js          纯 Node 逻辑判分（无需开发者工具）：node logic_test.js workspace|solution
+  └─ automator.test.js      模拟器端到端断言：node automator.test.js <projectDir> [shot.png]
 logs/                       真实执行证据（本仓库样例制作过程中产生，非摆拍）
   ├─ staticcheck_workspace.txt   对缺陷工程运行 → 预期 FAIL
   ├─ staticcheck_solution.txt    对参考解运行   → 预期 PASS
-  ├─ automator_solution.log      模拟器端到端运行日志（接口联动/添加/勾选断言）
-  └─ automator_solution.png      模拟器截图
+  ├─ logictest_workspace.txt     缺陷复现：5/8（断点失效/不重算/主题卡浅色）
+  └─ logictest_solution.txt      参考解 8/8 全过
 ```
 
 ## 如何验证
 
 ```bash
-# 静态判分：缺陷工程应 FAIL，参考解应 PASS
+# ① 纯 Node 逻辑判分（零依赖、无 IDE，推荐首选）：缺陷工程 5/8 FAIL，参考解 8/8 PASS
+node verifier/logic_test.js workspace
+node verifier/logic_test.js solution
+
+# ② 静态配置判分：缺陷工程应 FAIL，参考解应 PASS
 python verifier/static_check.py --root workspace
 python verifier/static_check.py --root solution
 
-# 模拟器端到端（需微信开发者工具 + npm i miniprogram-automator）
+# ③ 模拟器端到端（可选，需微信开发者工具 + npm i miniprogram-automator）
 node verifier/automator.test.js ./solution logs/automator_solution.png
 ```
+
+逻辑判分通过 wx/Page 运行时仿真驱动真实页面代码：断言平板断点（810px）、
+窗口尺寸实时重算、深浅色主题跟随系统切换、既有待办功能回归与监听器清理。
 
 ## 设计说明
 

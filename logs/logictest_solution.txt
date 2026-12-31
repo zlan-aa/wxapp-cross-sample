@@ -1,0 +1,14 @@
+== logic test ==
+project: C:\Users\Administrator\.clawhunt-glm\work\wxapp-cross-sample\solution
+app.json darkmode: true
+[PASS] A1 seed todos loaded via store API  (todos.length=3)
+[PASS] A4 tablet layout at 810px  (isTablet=true)
+[PASS] A5a mobile layout at 400px after resize  (isTablet=false)
+[PASS] A5b tablet layout restored after resize back  (isTablet=true)
+[PASS] A6a theme follows system dark  (theme=dark)
+[PASS] A6b theme follows system switch to light  (theme=light)
+[PASS] A2 add todo works  (todos.length=4)
+[PASS] A2b draft cleared after add  (draft="")
+[PASS] A3 toggle done flips state  (done false -> true)
+[PASS] A7 listeners cleaned on unload  (resize=0 theme=0)
+== summary: 8/8 passed ==
