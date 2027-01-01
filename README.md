@@ -1,5 +1,7 @@
 # wxapp-cross-sample
 
+> **English:** A complete, reproducible evaluation kit for WeChat Mini Program cross-device adaptation — task spec with acceptance criteria, a seeded workspace containing 2 real defects, a reference solution, and a 3-layer verifier (static check / pure-Node logic test / simulator E2E) backed by real execution logs. MIT licensed, all original work.
+
 **评测题交付格式样例**（微信小程序 · 跨端适配类）：演示我们在 ClawHunt B5「出题」类任务中的标准交付结构——任务说明 + 初始 workspace（内置真实缺陷）+ 参考解 + verifier + 真实执行证据。
 
 ## 目录结构
